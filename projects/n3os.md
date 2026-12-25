@@ -4,7 +4,7 @@ A company brain that brings knowledge, action and evaluation into one system. It
 
 I designed it and led development. It was built in July 2026 as a proof of concept on a fictional company's data, and tested with World Wide Waves, a go-to-market agency. The source is private, so this page covers how it works.
 
-![N3OS architecture](../assets/n3os-architecture.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-architecture-dark.svg"><img src="../assets/n3os-architecture.svg" width="100%" alt="N3OS architecture"></picture>
 
 **Contents:** [Results](#results) · [Ingestion](#1-ingestion) · [Knowledge](#2-knowledge) · [Email threads](#email-threads-drawn) · [Who sees what](#who-sees-what) · [Action](#3-action) · [Evaluation](#4-evaluation) · [Engineering decisions](#engineering-decisions) · [Security](#security) · [Stack](#stack) · [Scope](#scope)
 
@@ -48,8 +48,8 @@ flowchart TD
     HS -->|no| XS["Extract trigger, steps,<br/>roles and approvers"]
     XS --> VA["Every approval must<br/>point at a real step"]
     VA --> SL[("Skill library")]
-    classDef know fill:#18233e,stroke:#6fc3ff,color:#f2f5ff
-    classDef act fill:#18233e,stroke:#ffb068,color:#f2f5ff
+    classDef know fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
+    classDef act fill:#cf4a1d,stroke:#cf4a1d,color:#ffffff
     class PG,NE know
     class SL,XS act
 ```
@@ -83,7 +83,7 @@ flowchart TD
     T --> G
     N --> O
     G --> O["Answer with sources,<br/>and any record that disagrees"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class C,W,O key
 ```
 
@@ -91,7 +91,7 @@ flowchart TD
 
 Long email threads are hard to follow: the replies stack up, people answer different messages, and the decision is buried in the middle. In N3OS you type what you remember about the conversation. It finds the thread by person or by meaning, then draws it.
 
-![One email thread as a flat inbox and as a reply tree](../assets/n3os-thread.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-thread-dark.svg"><img src="../assets/n3os-thread.svg" width="100%" alt="One email thread as a flat inbox and as a reply tree"></picture>
 
 Each person keeps one colour, branches show where the conversation split, and a sentence above the tree says what was decided. A toggle switches back to the plain Gmail layout for comparison. The replies come from saved parent links between messages, so no model guesses who answered whom.
 
@@ -99,9 +99,9 @@ Each person keeps one colour, branches show where the conversation split, and a 
 
 N3OS is a full web app with a dashboard, a conversation browser, a library of procedures, a team page and an approval inbox. Everyone signs in as themselves, and their level decides what they can see and do.
 
-![What each access level can see and do](../assets/n3os-access.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-access-dark.svg"><img src="../assets/n3os-access.svg" width="100%" alt="What each access level can see and do"></picture>
 
-The dashboard opens on a brief with three parts: what needs a decision, what's moving, and what's new in the knowledge base. A manager also sees every team, the client accounts it owns, which phase each conversation is in, and any escalations. Those numbers are worked out without a model, so they're instant and the same on every load.
+The dashboard opens on a brief of what happened since you last logged in and what needs your action. The CEO, for example, sees what changed while they were away and which decisions are waiting for them, then can open any item to go deeper. A manager also sees every team, the client accounts it owns, which phase each conversation is in, and any escalations. Those numbers are worked out without a model, so they're instant and the same on every load.
 
 Level is about authority and role is about function. An approval goes to the role the procedure names, such as CFO, and the CEO can always make the final call.
 
@@ -168,7 +168,7 @@ flowchart LR
     A --> S{"Did any<br/>score drop?"}
     S -->|yes| RV["Restore the file<br/>byte for byte"]
     S -->|no| KP["Keep it, bump<br/>the version"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class S,RV,KP key
 ```
 

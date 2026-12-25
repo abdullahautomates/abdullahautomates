@@ -16,7 +16,7 @@ flowchart LR
     E["Evergreen segments"] --> X
     X --> R["30-minute video"]
     R --> I["Lead's inbox"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class V,X key
 ```
 
@@ -43,7 +43,7 @@ flowchart TD
     FP["Fingerprint machines"] --> AT["Attendance sync"]
     AT --> LT{"More than 5<br/>minutes late?"}
     LT -->|yes| NT["WhatsApp notice with<br/>this month's count"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class I,MA,ES key
 ```
 
@@ -73,7 +73,7 @@ flowchart TD
     I -.-> CRM
     W -.-> CRM
     T -.-> CRM
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class I,W,T key
 ```
 
@@ -93,7 +93,7 @@ flowchart LR
     TH -->|yes| DB[("Database")]
     DB --> HU{"Person clicks<br/>publish"}
     HU --> LI["Live"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class TH,HU key
 ```
 
@@ -114,7 +114,7 @@ flowchart LR
     D --> L[("Timestamped log")]
     L --> R["Daily report to the CEO"]
     L --> S["Daily, weekly, monthly and<br/>quarterly statistics"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class A,R key
 ```
 

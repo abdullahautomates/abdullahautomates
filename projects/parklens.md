@@ -29,7 +29,7 @@ flowchart LR
     L --> D
     D --> O["One lot"]
     O --> G["Google Maps directions"]
-    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
+    classDef key fill:#1f6b4f,stroke:#1f6b4f,color:#ffffff
     class D,O key
 ```
 

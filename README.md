@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="Abdullah Mustafa. I build AI systems that run real company work." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header.svg" width="100%" alt="Abdullah Mustafa. I build AI systems that run real company work."></picture>
 
 <p align="center">
   <a href="https://abdullahmustafa.site"><b>Portfolio</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -8,34 +8,33 @@
 
 I've designed and built 20+ AI systems for sales, HR, content and operations teams. I'm studying Entrepreneurship and Computer Science (double major) at Southern Miss, and I'm looking for a **Summer 2027 internship** in AI engineering, product or solutions. Available May 15 to August 24.
 
+<br>
+
 ## Projects
 
 Click a tile to jump to the details.
 
-<p align="center">
-  <a href="#n3os"><img src="assets/tile-n3os.svg" width="49%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data" /></a>
-  <a href="#two-tower-recommender"><img src="assets/tile-recommender.svg" width="49%" alt="Two-tower recommender: 28% better than recommending what's popular" /></a>
-  <a href="#parklens"><img src="assets/tile-parklens.svg" width="49%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot" /></a>
-  <a href="#ai-agent-monitor"><img src="assets/tile-monitor.svg" width="49%" alt="AI agent monitor: a Rust command-line tool that reads AI coding agents' logs" /></a>
-  <a href="#systems-ive-built-for-companies"><img src="assets/tile-video.svg" width="49%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes" /></a>
-  <a href="#systems-ive-built-for-companies"><img src="assets/tile-hr.svg" width="49%" alt="HR agent on WhatsApp: 85% less time on HR questions" /></a>
-</p>
+<p><a href="#n3os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-n3os-dark.svg"><img src="assets/tile-n3os.svg" width="50%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data"></picture></a><a href="#two-tower-recommender"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-recommender-dark.svg"><img src="assets/tile-recommender.svg" width="50%" alt="Two-tower recommender: 28% better than recommending what's popular"></picture></a><a href="#parklens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-parklens-dark.svg"><img src="assets/tile-parklens.svg" width="50%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot"></picture></a><a href="#ai-agent-monitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-monitor-dark.svg"><img src="assets/tile-monitor.svg" width="50%" alt="AI agent monitor: a Rust command-line tool that reads AI coding agents' logs"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-video-dark.svg"><img src="assets/tile-video.svg" width="50%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-hr-dark.svg"><img src="assets/tile-hr.svg" width="50%" alt="HR agent on WhatsApp: 85% less time on HR questions"></picture></a></p>
 
----
+<br><br><br>
 
 ## N3OS
 
 An AI company brain that brings knowledge, action and evaluation into one system. It learns how a company works, runs its procedures after a person approves, and tests itself before anything about it changes.
 
-<a href="projects/n3os.md"><img src="assets/n3os-architecture.svg" width="100%" alt="N3OS architecture: ingestion, knowledge, action and evaluation" /></a>
+<a href="projects/n3os.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/n3os-architecture-dark.svg"><img src="assets/n3os-architecture.svg" width="100%" alt="N3OS architecture: ingestion, knowledge, action and evaluation"></picture></a>
+
+<br>
 
 **Email threads you can read at a glance.** Describe a conversation in plain words and N3OS finds it, then draws who answered whom, who pushed back and what was decided.
 
-<a href="projects/n3os.md#email-threads-drawn"><img src="assets/n3os-thread.svg" width="100%" alt="A flat inbox of five emails next to the same thread drawn as a coloured reply tree" /></a>
+<a href="projects/n3os.md#email-threads-drawn"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/n3os-thread-dark.svg"><img src="assets/n3os-thread.svg" width="100%" alt="A flat inbox of five emails next to the same thread drawn as a coloured reply tree"></picture></a>
 
-**A different view for each person.** Everyone gets a brief of what needs a decision, what's moving and what's new. What else they see, and what they can approve, depends on their level and role.
+<br>
 
-<a href="projects/n3os.md#who-sees-what"><img src="assets/n3os-access.svg" width="100%" alt="What members, managers, directors and the CEO can each see and do" /></a>
+**A different view for each person.** Log in and N3OS tells you what happened since you were last there and what needs your action. What else they see, and what they can approve, depends on their level and role.
+
+<a href="projects/n3os.md#who-sees-what"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/n3os-access-dark.svg"><img src="assets/n3os-access.svg" width="100%" alt="What members, managers, directors and the CEO can each see and do"></picture></a>
 
 To test the exam, I fed N3OS a bad change to its own instructions. Its score fell from 100% to 0% and the change undid itself.
 
@@ -43,11 +42,13 @@ To test the exam, I fed N3OS a bad change to its own instructions. Its score fel
 
 **[Full architecture and engineering decisions →](projects/n3os.md)**
 
+<br><br><br>
+
 ## Two-tower recommender
 
 One network turns a person into 64 numbers, a second does the same for a video, and the closest matches are recommended. It beats popularity by 28% and is level with a strong counting baseline.
 
-<a href="https://github.com/abdullahautomates/kuairec-two-tower"><img src="assets/recommender-results.svg" width="100%" alt="recall@10 by method: random 0.233, popularity 0.248, similar users 0.316, two-tower with mixed training and logQ 0.317" /></a>
+<a href="https://github.com/abdullahautomates/kuairec-two-tower"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recommender-results-dark.svg"><img src="assets/recommender-results.svg" width="100%" alt="recall@10 by method: random 0.233, popularity 0.248, similar users 0.316, two-tower with mixed training and logQ 0.317"></picture></a>
 
 An early version scored 0.887 and I threw it out: its label was rewarding short videos, and a rule with no learning at all scored 0.897.
 
@@ -55,11 +56,13 @@ An early version scored 0.887 and I threw it out: its label was rewarding short 
 
 **[Code, experiments and results →](https://github.com/abdullahautomates/kuairec-two-tower)**
 
+<br><br><br>
+
 ## ParkLens
 
 A vision model watches a campus lot and decides, frame by frame, which spaces are open. ParkLens then matches a student's class and permit to one lot and opens directions. You can also ask it by voice.
 
-![Timeline of seven parking spaces over 34 seconds. At 7 seconds a space opens and the count goes from 1 to 2.](assets/parklens-timeline.svg)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/parklens-timeline-dark.svg"><img src="assets/parklens-timeline.svg" width="100%" alt="Timeline of seven parking spaces over 34 seconds. At 7 seconds a space opens and the count goes from 1 to 2."></picture>
 
 Three of us built it at Southern Miss's Hatchathon. It runs on recorded campus footage.
 
@@ -67,11 +70,15 @@ Three of us built it at Southern Miss's Hatchathon. It runs on recorded campus f
 
 **[Code, architecture and how it decides →](https://github.com/abdullahautomates/parklens)**
 
+<br><br><br>
+
 ## AI agent monitor
 
 A Rust program that reads the session logs AI coding agents leave behind. It replays a session as a timeline, groups failures by tool and cause, finds repeated work, and flags claims the log doesn't support, such as "tests pass" when no test ran.
 
 `Rust` `CLI`
+
+<br><br><br>
 
 ## Systems I've built for companies
 
@@ -83,6 +90,8 @@ A Rust program that reads the session logs AI coding agents leave behind. It rep
 | crypto.pk, content | A 6 AM pipeline that researches, writes and checks a day of articles for one-click publishing | 95% less production time |
 
 **[Pipeline diagrams for each one →](projects/production-systems.md)**
+
+<br><br><br>
 
 ## Stack
 
