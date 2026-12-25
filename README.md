@@ -6,7 +6,7 @@
   <a href="mailto:abdullah.mustafa.1106@gmail.com"><b>Email</b></a>
 </p>
 
-I've designed and built 20+ AI systems for sales, HR, content and operations teams. I'm studying Entrepreneurship and Computer Science (double major) at Southern Miss, and I'm looking for a **Summer 2027 internship** in AI engineering, product or solutions. Available May 15 to August 24.
+I've designed and built 20+ AI systems for sales, HR, content and operations teams. I'm studying Entrepreneurship and Computer Science (double major) at Southern Miss. Open to **Summer 2027 internship** in AI engineering, product or solutions. 
 
 <br>
 
