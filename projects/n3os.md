@@ -6,7 +6,7 @@ I designed it and led development. It was built in July 2026 as a proof of conce
 
 ![N3OS architecture](../assets/n3os-architecture.svg)
 
-**Contents:** [Results](#results) · [Knowledge](#1-knowledge) · [Action](#2-action) · [Evaluation](#3-evaluation) · [Engineering decisions](#engineering-decisions) · [Security](#security) · [Stack](#stack) · [Scope](#scope)
+**Contents:** [Results](#results) · [Ingestion](#1-ingestion) · [Knowledge](#2-knowledge) · [Email threads](#email-threads-drawn) · [Who sees what](#who-sees-what) · [Action](#3-action) · [Evaluation](#4-evaluation) · [Engineering decisions](#engineering-decisions) · [Security](#security) · [Stack](#stack) · [Scope](#scope)
 
 ## Results
 
@@ -22,9 +22,46 @@ All measured on demo data, July 2026. The unit tests were rerun in December 2026
 | Running cost at 50 people, 8 questions a day | $2.54 per person per month |
 | Unit tests | 372 passing |
 
-## 1. Knowledge
+## 1. Ingestion
 
-Gmail and Slack push new messages in through a signed webhook. Notion and Google Drive sync on demand, and people can upload files, including scanned PDFs with tables. Everything lands in two stores: Postgres with pgvector for meaning, and a Neo4j graph for who owns, approves and replaced what.
+Gmail and Slack push new messages in through a signed webhook. Notion and Google Drive sync on demand, and people can upload files, including scanned PDFs with tables. Each document then feeds three things at once: vectors for search, a graph of who and what, and any procedure hidden inside it.
+
+```mermaid
+flowchart TD
+    G["Gmail, Slack<br/>signed webhook"] --> N["Normalize into<br/>documents and messages"]
+    D["Notion, Google Drive<br/>sync on demand"] --> N
+    U["Uploads, PDFs,<br/>scanned tables"] --> N
+    N --> C["500-word chunks,<br/>50-word overlap"]
+    N --> RT["Reply tree saved<br/>message by message"]
+    N --> TR{"Reads like a<br/>procedure?"}
+    C --> EM["Embed everything first"]
+    EM --> TX["One transaction:<br/>swap old rows for new"]
+    TX --> PG[("Postgres + pgvector")]
+    RT --> PG
+    C --> EX["Extract people, projects,<br/>policies and relations"]
+    KN["Names already<br/>in the graph"] --> EX
+    EX --> CK["Drop any type that<br/>isn't on the allowed list"]
+    CK --> NE[("Neo4j graph")]
+    TR -->|no| ST["Stays searchable"]
+    TR -->|yes| HS{"Same file<br/>seen before?"}
+    HS -->|yes| SK["Skip, no model call"]
+    HS -->|no| XS["Extract trigger, steps,<br/>roles and approvers"]
+    XS --> VA["Every approval must<br/>point at a real step"]
+    VA --> SL[("Skill library")]
+    classDef know fill:#18233e,stroke:#6fc3ff,color:#f2f5ff
+    classDef act fill:#18233e,stroke:#ffb068,color:#f2f5ff
+    class PG,NE know
+    class SL,XS act
+```
+
+Why it's built this way:
+
+- **The graph reuses names.** Extraction sees up to 300 names already in the graph, so "Tom" and "Tom Bradley" end up as one person.
+- **Nothing is deleted until its replacement is ready.** Embedding happens before the old rows go, so an outage at the model provider can't empty the knowledge base.
+- **A graph failure doesn't lose the document.** It's already saved and searchable by then.
+- **Procedures find themselves.** A cheap model reads the first 600 words of each document, and only likely procedures go to the stronger model. An SOP on page 40 of a manual doesn't need a second upload.
+
+## 2. Knowledge
 
 One cheap model call then picks the retrieval path and how wide to search.
 
@@ -46,13 +83,31 @@ flowchart TD
     T --> G
     N --> O
     G --> O["Answer with sources,<br/>and any record that disagrees"]
-    classDef key fill:#241f14,stroke:#c6aa70,color:#f6eedd
+    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
     class C,W,O key
 ```
 
-## 2. Action
+### Email threads, drawn
 
-N3OS finds procedures (SOPs) in the company's documents and turns each one into a skill: a trigger, ordered steps, a role for each step, and who has to approve. When an event comes in, it matches the event to a skill, or to nothing. Most events should match nothing.
+Long email threads are hard to follow: the replies stack up, people answer different messages, and the decision is buried in the middle. In N3OS you type what you remember about the conversation. It finds the thread by person or by meaning, then draws it.
+
+![One email thread as a flat inbox and as a reply tree](../assets/n3os-thread.svg)
+
+Each person keeps one colour, branches show where the conversation split, and a sentence above the tree says what was decided. A toggle switches back to the plain Gmail layout for comparison. The replies come from saved parent links between messages, so no model guesses who answered whom.
+
+### Who sees what
+
+N3OS is a full web app with a dashboard, a conversation browser, a library of procedures, a team page and an approval inbox. Everyone signs in as themselves, and their level decides what they can see and do.
+
+![What each access level can see and do](../assets/n3os-access.svg)
+
+The dashboard opens on a brief with three parts: what needs a decision, what's moving, and what's new in the knowledge base. A manager also sees every team, the client accounts it owns, which phase each conversation is in, and any escalations. Those numbers are worked out without a model, so they're instant and the same on every load.
+
+Level is about authority and role is about function. An approval goes to the role the procedure names, such as CFO, and the CEO can always make the final call.
+
+## 3. Action
+
+Each procedure (SOP) found during ingestion is now a skill: a trigger, ordered steps, a role for each step, and who has to approve. When an event comes in, it matches the event to a skill, or to nothing. Most events should match nothing.
 
 ```mermaid
 sequenceDiagram
@@ -96,7 +151,7 @@ stateDiagram-v2
 
 If two people press Approve at the same moment, both can pass a status check in code. So the database decides: the update only applies while the row still says "proposed", one request wins, and the other is told it lost.
 
-## 3. Evaluation
+## 4. Evaluation
 
 N3OS writes its own exam from the company's documents and checks each supporting quote word for word against its source. When someone with authority flags a wrong answer, it drafts a fix to its own prompt. That fix has to get past a person and then the exam.
 
@@ -113,7 +168,7 @@ flowchart LR
     A --> S{"Did any<br/>score drop?"}
     S -->|yes| RV["Restore the file<br/>byte for byte"]
     S -->|no| KP["Keep it, bump<br/>the version"]
-    classDef key fill:#241f14,stroke:#c6aa70,color:#f6eedd
+    classDef key fill:#18233e,stroke:#6fe5ab,color:#f2f5ff
     class S,RV,KP key
 ```
 

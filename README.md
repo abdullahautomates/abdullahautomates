@@ -1,54 +1,67 @@
-<div align="center">
-  <img src="assets/header.svg" width="100%" alt="Abdullah Mustafa. I build AI systems that run real company work. Agents, knowledge graphs, evaluation, automation." />
-  <p>
-    <a href="https://abdullahmustafa.site">Portfolio</a> &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/abdullah-mustafa06/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="mailto:abdullah.mustafa.1106@gmail.com">Email</a>
-  </p>
-</div>
+<img src="assets/header.svg" width="100%" alt="Abdullah Mustafa. I build AI systems that run real company work." />
 
-I've designed and built 20+ AI systems for sales, HR, content and operations teams: agents that work inside WhatsApp, video pipelines that run on a cloned voice, and a company brain that has to pass an exam before it can change itself. I study Entrepreneurship and Computer Science (double major) at the University of Southern Mississippi.
+<p align="center">
+  <a href="https://abdullahmustafa.site"><b>Portfolio</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/abdullah-mustafa06/"><b>LinkedIn</b></a> &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="mailto:abdullah.mustafa.1106@gmail.com"><b>Email</b></a>
+</p>
 
-Looking for a Summer 2027 internship in AI engineering, product or solutions. Available May 15 to August 24, 2027.
+I've designed and built 20+ AI systems for sales, HR, content and operations teams. I'm studying Entrepreneurship and Computer Science (double major) at Southern Miss, and I'm looking for a **Summer 2027 internship** in AI engineering, product or solutions. Available May 15 to August 24.
 
-## N3OS: a company brain
+## Projects
 
-N3OS brings knowledge, action and evaluation into one system. It learns how a company works, runs its procedures after a person approves, and tests itself before anything about it changes.
+Click a tile to jump to the details.
 
-<a href="projects/n3os.md"><img src="assets/n3os-architecture.svg" width="100%" alt="N3OS architecture in three connected layers: knowledge, action and evaluation" /></a>
+<p align="center">
+  <a href="#n3os"><img src="assets/tile-n3os.svg" width="49%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data" /></a>
+  <a href="#two-tower-recommender"><img src="assets/tile-recommender.svg" width="49%" alt="Two-tower recommender: 28% better than recommending what's popular" /></a>
+  <a href="#parklens"><img src="assets/tile-parklens.svg" width="49%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot" /></a>
+  <a href="#ai-agent-monitor"><img src="assets/tile-monitor.svg" width="49%" alt="AI agent monitor: a Rust command-line tool that reads AI coding agents' logs" /></a>
+  <a href="#systems-ive-built-for-companies"><img src="assets/tile-video.svg" width="49%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes" /></a>
+  <a href="#systems-ive-built-for-companies"><img src="assets/tile-hr.svg" width="49%" alt="HR agent on WhatsApp: 85% less time on HR questions" /></a>
+</p>
 
-| Measured on demo data | Result |
-| :--- | :--- |
-| Correct answers, 100-question exam | 87%, up from 72% on the first run |
-| Events matched to the right procedure, or to none | 15 of 15 |
-| Onboarding procedure, run end to end | 14 steps, 2 human approvals, about $0.11 in model calls |
-| Unit tests | 372 passing |
+---
+
+## N3OS
+
+An AI company brain that brings knowledge, action and evaluation into one system. It learns how a company works, runs its procedures after a person approves, and tests itself before anything about it changes.
+
+<a href="projects/n3os.md"><img src="assets/n3os-architecture.svg" width="100%" alt="N3OS architecture: ingestion, knowledge, action and evaluation" /></a>
+
+**Email threads you can read at a glance.** Describe a conversation in plain words and N3OS finds it, then draws who answered whom, who pushed back and what was decided.
+
+<a href="projects/n3os.md#email-threads-drawn"><img src="assets/n3os-thread.svg" width="100%" alt="A flat inbox of five emails next to the same thread drawn as a coloured reply tree" /></a>
+
+**A different view for each person.** Everyone gets a brief of what needs a decision, what's moving and what's new. What else they see, and what they can approve, depends on their level and role.
+
+<a href="projects/n3os.md#who-sees-what"><img src="assets/n3os-access.svg" width="100%" alt="What members, managers, directors and the CEO can each see and do" /></a>
 
 To test the exam, I fed N3OS a bad change to its own instructions. Its score fell from 100% to 0% and the change undid itself.
 
-`Python` `FastAPI` `Postgres + pgvector` `Neo4j` `Next.js` `Claude` `Gemini`
+`Python` `FastAPI` `Postgres + pgvector` `Neo4j` `Next.js` `Claude` `Gemini` `372 unit tests`
 
-**[Architecture, diagrams and engineering decisions](projects/n3os.md)**
+**[Full architecture and engineering decisions →](projects/n3os.md)**
 
-## Two-tower video recommender
+## Two-tower recommender
 
-A retrieval model in plain PyTorch, trained on 12.5M watch records from a short-video app. One network turns a person into 64 numbers, a second does the same for a video, and the closest matches are recommended.
+One network turns a person into 64 numbers, a second does the same for a video, and the closest matches are recommended. It beats popularity by 28% and is level with a strong counting baseline.
 
 <a href="https://github.com/abdullahautomates/kuairec-two-tower"><img src="assets/recommender-results.svg" width="100%" alt="recall@10 by method: random 0.233, popularity 0.248, similar users 0.316, two-tower with mixed training and logQ 0.317" /></a>
 
-It beats popularity by 28% and is level with a strong counting baseline. An early version scored 0.887 and I threw it out: its label was rewarding short videos, and a rule with no learning at all scored 0.897.
+An early version scored 0.887 and I threw it out: its label was rewarding short videos, and a rule with no learning at all scored 0.897.
 
 `PyTorch` `pandas` `NumPy` `logQ correction` `hard negatives`
 
-**[Code, experiments and results](https://github.com/abdullahautomates/kuairec-two-tower)**
+**[Code, experiments and results →](https://github.com/abdullahautomates/kuairec-two-tower)**
 
 ## ParkLens
 
-Computer vision counts the open spaces in a campus lot, then ParkLens matches a student's class and permit to one lot and opens directions. Three of us built it at Southern Miss's Hatchathon after asking 78 student drivers about parking (67 called it a huge problem). It runs on recorded campus footage, and you can ask it where to park by voice.
+Computer vision counts the open spaces in a campus lot, then ParkLens matches a student's class and permit to one lot and opens directions. You can also ask it by voice. Three of us built it at Southern Miss's Hatchathon, and it runs on recorded campus footage.
 
 `Python` `Computer vision` `ElevenLabs` `Google Maps`
 
-**[How it decides](projects/parklens.md)**
+**[How it decides →](projects/parklens.md)**
 
 ## AI agent monitor
 
@@ -65,7 +78,7 @@ A Rust program that reads the session logs AI coding agents leave behind. It rep
 | Fasset, sales | Lead research, custom pitch decks, reply and call analysis, NDAs and follow-ups in one pipeline | 90% less manual sales work, 3x pipeline capacity |
 | crypto.pk, content | A 6 AM pipeline that researches, writes and checks a day of articles for one-click publishing | 95% less production time |
 
-**[Pipeline diagrams for each one](projects/production-systems.md)**
+**[Pipeline diagrams for each one →](projects/production-systems.md)**
 
 ## Stack
 
