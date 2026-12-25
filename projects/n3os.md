@@ -27,6 +27,7 @@ All measured on demo data, July 2026. The unit tests were rerun in December 2026
 Gmail and Slack push new messages in through a signed webhook. Notion and Google Drive sync on demand, and people can upload files, including scanned PDFs with tables. Each document then feeds three things at once: vectors for search, a graph of who and what, and any procedure hidden inside it.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef1ec","primaryTextColor":"#1c2320","primaryBorderColor":"#9aa59f","secondaryColor":"#e3e8e1","tertiaryColor":"#e3e8e1","lineColor":"#7f8b85","textColor":"#75817a","nodeTextColor":"#1c2320","mainBkg":"#eef1ec","nodeBorder":"#9aa59f","clusterBkg":"#7f8b851f","clusterBorder":"#7f8b8566","titleColor":"#75817a","edgeLabelBackground":"#e3e8e1","actorBkg":"#eef1ec","actorBorder":"#9aa59f","actorTextColor":"#1c2320","actorLineColor":"#7f8b85","signalColor":"#7f8b85","signalTextColor":"#75817a","labelBoxBkgColor":"#eef1ec","labelBoxBorderColor":"#9aa59f","labelTextColor":"#1c2320","loopTextColor":"#75817a","noteBkgColor":"#fbe3d9","noteBorderColor":"#cf4a1d","noteTextColor":"#1c2320","sequenceNumberColor":"#ffffff","transitionColor":"#7f8b85","transitionLabelColor":"#1c2320","stateLabelColor":"#1c2320","stateBkg":"#eef1ec"}}}%%
 flowchart TD
     G["Gmail, Slack<br/>signed webhook"] --> N["Normalize into<br/>documents and messages"]
     D["Notion, Google Drive<br/>sync on demand"] --> N
@@ -66,6 +67,7 @@ Why it's built this way:
 One cheap model call then picks the retrieval path and how wide to search.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef1ec","primaryTextColor":"#1c2320","primaryBorderColor":"#9aa59f","secondaryColor":"#e3e8e1","tertiaryColor":"#e3e8e1","lineColor":"#7f8b85","textColor":"#75817a","nodeTextColor":"#1c2320","mainBkg":"#eef1ec","nodeBorder":"#9aa59f","clusterBkg":"#7f8b851f","clusterBorder":"#7f8b8566","titleColor":"#75817a","edgeLabelBackground":"#e3e8e1","actorBkg":"#eef1ec","actorBorder":"#9aa59f","actorTextColor":"#1c2320","actorLineColor":"#7f8b85","signalColor":"#7f8b85","signalTextColor":"#75817a","labelBoxBkgColor":"#eef1ec","labelBoxBorderColor":"#9aa59f","labelTextColor":"#1c2320","loopTextColor":"#75817a","noteBkgColor":"#fbe3d9","noteBorderColor":"#cf4a1d","noteTextColor":"#1c2320","sequenceNumberColor":"#ffffff","transitionColor":"#7f8b85","transitionLabelColor":"#1c2320","stateLabelColor":"#1c2320","stateBkg":"#eef1ec"}}}%%
 flowchart TD
     Q["Question + conversation"] --> C{"Router: one call,<br/>two decisions"}
     C -->|KNOWLEDGE| K["Vector search"]
@@ -110,6 +112,7 @@ Level is about authority and role is about function. An approval goes to the rol
 Each procedure (SOP) found during ingestion is now a skill: a trigger, ordered steps, a role for each step, and who has to approve. When an event comes in, it matches the event to a skill, or to nothing. Most events should match nothing.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef1ec","primaryTextColor":"#1c2320","primaryBorderColor":"#9aa59f","secondaryColor":"#e3e8e1","tertiaryColor":"#e3e8e1","lineColor":"#7f8b85","textColor":"#75817a","nodeTextColor":"#1c2320","mainBkg":"#eef1ec","nodeBorder":"#9aa59f","clusterBkg":"#7f8b851f","clusterBorder":"#7f8b8566","titleColor":"#75817a","edgeLabelBackground":"#e3e8e1","actorBkg":"#eef1ec","actorBorder":"#9aa59f","actorTextColor":"#1c2320","actorLineColor":"#7f8b85","signalColor":"#7f8b85","signalTextColor":"#75817a","labelBoxBkgColor":"#eef1ec","labelBoxBorderColor":"#9aa59f","labelTextColor":"#1c2320","loopTextColor":"#75817a","noteBkgColor":"#fbe3d9","noteBorderColor":"#cf4a1d","noteTextColor":"#1c2320","sequenceNumberColor":"#ffffff","transitionColor":"#7f8b85","transitionLabelColor":"#1c2320","stateLabelColor":"#1c2320","stateBkg":"#eef1ec"}}}%%
 sequenceDiagram
     autonumber
     participant E as Event
@@ -138,6 +141,7 @@ sequenceDiagram
 An action can leave the "proposed" state exactly once:
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef1ec","primaryTextColor":"#1c2320","primaryBorderColor":"#9aa59f","secondaryColor":"#e3e8e1","tertiaryColor":"#e3e8e1","lineColor":"#7f8b85","textColor":"#75817a","nodeTextColor":"#1c2320","mainBkg":"#eef1ec","nodeBorder":"#9aa59f","clusterBkg":"#7f8b851f","clusterBorder":"#7f8b8566","titleColor":"#75817a","edgeLabelBackground":"#e3e8e1","actorBkg":"#eef1ec","actorBorder":"#9aa59f","actorTextColor":"#1c2320","actorLineColor":"#7f8b85","signalColor":"#7f8b85","signalTextColor":"#75817a","labelBoxBkgColor":"#eef1ec","labelBoxBorderColor":"#9aa59f","labelTextColor":"#1c2320","loopTextColor":"#75817a","noteBkgColor":"#fbe3d9","noteBorderColor":"#cf4a1d","noteTextColor":"#1c2320","sequenceNumberColor":"#ffffff","transitionColor":"#7f8b85","transitionLabelColor":"#1c2320","stateLabelColor":"#1c2320","stateBkg":"#eef1ec"}}}%%
 stateDiagram-v2
     [*] --> proposed: event matched a skill
     proposed --> approved: authorized person says yes
@@ -156,6 +160,7 @@ If two people press Approve at the same moment, both can pass a status check in 
 N3OS writes its own exam from the company's documents and checks each supporting quote word for word against its source. When someone with authority flags a wrong answer, it drafts a fix to its own prompt. That fix has to get past a person and then the exam.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#eef1ec","primaryTextColor":"#1c2320","primaryBorderColor":"#9aa59f","secondaryColor":"#e3e8e1","tertiaryColor":"#e3e8e1","lineColor":"#7f8b85","textColor":"#75817a","nodeTextColor":"#1c2320","mainBkg":"#eef1ec","nodeBorder":"#9aa59f","clusterBkg":"#7f8b851f","clusterBorder":"#7f8b8566","titleColor":"#75817a","edgeLabelBackground":"#e3e8e1","actorBkg":"#eef1ec","actorBorder":"#9aa59f","actorTextColor":"#1c2320","actorLineColor":"#7f8b85","signalColor":"#7f8b85","signalTextColor":"#75817a","labelBoxBkgColor":"#eef1ec","labelBoxBorderColor":"#9aa59f","labelTextColor":"#1c2320","loopTextColor":"#75817a","noteBkgColor":"#fbe3d9","noteBorderColor":"#cf4a1d","noteTextColor":"#1c2320","sequenceNumberColor":"#ffffff","transitionColor":"#7f8b85","transitionLabelColor":"#1c2320","stateLabelColor":"#1c2320","stateBkg":"#eef1ec"}}}%%
 flowchart LR
     F["Flagged answer"] --> D["System drafts<br/>a prompt edit"]
     D --> V{"Placeholders<br/>intact?"}
