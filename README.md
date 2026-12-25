@@ -57,11 +57,15 @@ An early version scored 0.887 and I threw it out: its label was rewarding short 
 
 ## ParkLens
 
-Computer vision counts the open spaces in a campus lot, then ParkLens matches a student's class and permit to one lot and opens directions. You can also ask it by voice. Three of us built it at Southern Miss's Hatchathon, and it runs on recorded campus footage.
+A vision model watches a campus lot and decides, frame by frame, which spaces are open. ParkLens then matches a student's class and permit to one lot and opens directions. You can also ask it by voice.
 
-`Python` `Computer vision` `ElevenLabs` `Google Maps`
+![Timeline of seven parking spaces over 34 seconds. At 7 seconds a space opens and the count goes from 1 to 2.](assets/parklens-timeline.svg)
 
-**[How it decides →](projects/parklens.md)**
+Three of us built it at Southern Miss's Hatchathon. It runs on recorded campus footage.
+
+`Python` `YOLO` `OpenCV` `Flask` `ElevenLabs` `Google Maps`
+
+**[Code, architecture and how it decides →](https://github.com/abdullahautomates/parklens)**
 
 ## AI agent monitor
 

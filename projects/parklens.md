@@ -2,6 +2,8 @@
 
 Where can I park, with my permit, to get to this class? ParkLens answers with one lot and opens directions.
 
+**[See the code and full architecture →](https://github.com/abdullahautomates/parklens)**
+
 Built by Abdullah Mustafa, Eshal Nadeem and Anushuya Poudel at the University of Southern Mississippi's Hatchathon, November 2026.
 
 ## Why we built it
@@ -56,6 +58,6 @@ One lot at Southern Miss, measured on three things: how accurate the open-space 
 
 ## Scope
 
-The camera model runs on recorded campus footage, and the availability numbers in the student app are demo data. Live cameras are the next step. The code isn't published yet.
+The count for the Thad Cochran lot comes from recorded campus footage and covers seven marked spaces. Counts for the other lots are simulated. Live cameras are the next step.
 
 [Back to profile](../README.md)
