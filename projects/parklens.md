@@ -1,24 +1,61 @@
 # ParkLens
 
-An AI parking assistant built by Abdullah Mustafa, Eshal Nadeem, and Anushuya at the University of Southern Mississippi's Hatchathon in November 2026.
+Where can I park, with my permit, to get to this class? ParkLens answers with one lot and opens directions.
 
-## The problem
+Built by Abdullah Mustafa, Eshal Nadeem and Anushuya Poudel at the University of Southern Mississippi's Hatchathon, November 2026.
 
-A student needs to get to class. Their parking permit allows some lots, their class is near others, and an allowed lot may already be full.
+## Why we built it
 
-## The workflow
+We asked 78 students who drive to campus. 67 of them (86%) called parking a huge problem. An open space only helps if your permit works there and you can still reach class, so counting cars alone wasn't enough.
 
-1. Read the student's next class.
-2. Check which lots their permit allows.
-3. Use computer vision to count open and occupied spaces in parking lot footage.
-4. Pick one lot and open directions in Google Maps.
+## How it decides
 
-Students can also ask where to park by voice. Voice interaction uses ElevenLabs.
+```mermaid
+flowchart LR
+    subgraph See["What the camera sees"]
+        V["Recorded lot footage"] --> M["Vision model"]
+        M --> S["Each space:<br/>open or taken"]
+        S --> C["Open count,<br/>updated as cars move"]
+    end
+    subgraph Know["What the student needs"]
+        N["Next class"]
+        P["Permit"] --> L["Lots this permit allows"]
+    end
+    A["Typed or spoken question<br/>(voice by ElevenLabs)"] --> D
+    C --> D{"Match class,<br/>permit and space"}
+    N --> D
+    L --> D
+    D --> O["One lot"]
+    O --> G["Google Maps directions"]
+    classDef key fill:#241f14,stroke:#c6aa70,color:#f6eedd
+    class D,O key
+```
+
+## The demo
+
+A car pulls out of a space in the lot in front of Thad Cochran. The open count goes from 1 to 2 with nobody touching anything.
+
+```mermaid
+sequenceDiagram
+    actor S as Student
+    participant P as ParkLens
+    participant C as Lot counts
+    participant G as Google Maps
+    S->>P: "Hey ParkLens, where should I park?"
+    P->>P: Find the next class
+    P->>P: Keep only lots the permit allows
+    P->>C: Which of these has space?
+    C-->>P: Open spaces per lot
+    P-->>S: One lot
+    S->>G: Open directions
+```
+
+## The pilot we pitched
+
+One lot at Southern Miss, measured on three things: how accurate the open-space count is, how long students search for parking, and how fresh the camera readings are. The plan is to process footage on the university's own servers.
 
 ## Scope
 
-The prototype runs on recorded campus footage. Live camera integration is a next step. It was built by a team of three; it is not a deployed campus parking service.
+The camera model runs on recorded campus footage, and the availability numbers in the student app are demo data. Live cameras are the next step. The code isn't published yet.
 
-The source code is not currently published on this account.
-
-[Back to profile](../README.md) · [LinkedIn](https://www.linkedin.com/in/abdullah-mustafa06/)
+[Back to profile](../README.md)
