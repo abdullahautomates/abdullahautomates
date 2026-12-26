@@ -74,9 +74,9 @@ Three of us built it at Southern Miss's Hatchathon. It runs on recorded campus f
 
 ## quietfail
 
-AI coding agents run commands that fail, get told they worked, and carry on. quietfail reads their logs and finds those failures. It can also replay a session, spot repeated steps, and flag claims the log doesn't support, such as "tests pass" when no test ran.
+AI coding agents run commands that fail, get told they worked, and carry on. quietfail catches what they miss: it scanned 787 MB of my own agent logs in about a second and found 298 hidden errors. It also replays sessions, spots repeated steps, and flags claims the log doesn't support, such as "tests pass" when no test ran.
 
-<a href="https://github.com/abdullahautomates/quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quietfail-results-dark.svg"><img src="assets/quietfail-results.svg" width="100%" alt="7,701 commands reported as fine, 302 flagged, 298 judged real errors, 23 clearly mattered. 20 of those 23 came from one zsh habit."></picture></a>
+<a href="https://github.com/abdullahautomates/quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quietfail-results-dark.svg"><img src="assets/quietfail-results.svg" width="100%" alt="7,701 commands reported as fine, 302 flagged, 298 real errors, 23 clearly mattered. 20 of those 23 came from one zsh habit."></picture></a>
 
 Of the 23 failures that clearly mattered, 20 had one cause: a `*` that matched no file made zsh cancel the whole search, so the agent decided there was nothing to find. One pair of quotes often fixes it.
 
