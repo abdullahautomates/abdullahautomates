@@ -14,7 +14,7 @@ I've designed and built 20+ AI systems for sales, HR, content and operations tea
 
 Click a tile to jump to the details.
 
-<p><a href="#n3os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-n3os-dark.svg"><img src="assets/tile-n3os.svg" width="50%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data"></picture></a><a href="#two-tower-recommender"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-recommender-dark.svg"><img src="assets/tile-recommender.svg" width="50%" alt="Two-tower recommender: 28% better than recommending what's popular"></picture></a><a href="#parklens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-parklens-dark.svg"><img src="assets/tile-parklens.svg" width="50%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot"></picture></a><a href="#ai-agent-monitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-monitor-dark.svg"><img src="assets/tile-monitor.svg" width="50%" alt="AI agent monitor: a Rust command-line tool that reads AI coding agents' logs"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-video-dark.svg"><img src="assets/tile-video.svg" width="50%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-hr-dark.svg"><img src="assets/tile-hr.svg" width="50%" alt="HR agent on WhatsApp: 85% less time on HR questions"></picture></a></p>
+<p><a href="#n3os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-n3os-dark.svg"><img src="assets/tile-n3os.svg" width="50%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data"></picture></a><a href="#two-tower-recommender"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-recommender-dark.svg"><img src="assets/tile-recommender.svg" width="50%" alt="Two-tower recommender: 28% better than recommending what's popular"></picture></a><a href="#parklens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-parklens-dark.svg"><img src="assets/tile-parklens.svg" width="50%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot"></picture></a><a href="#quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-quietfail-dark.svg"><img src="assets/tile-quietfail.svg" width="50%" alt="quietfail: 298 hidden errors found in my own AI agent logs"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-video-dark.svg"><img src="assets/tile-video.svg" width="50%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-hr-dark.svg"><img src="assets/tile-hr.svg" width="50%" alt="HR agent on WhatsApp: 85% less time on HR questions"></picture></a></p>
 
 <br><br><br>
 
@@ -72,11 +72,17 @@ Three of us built it at Southern Miss's Hatchathon. It runs on recorded campus f
 
 <br><br><br>
 
-## AI agent monitor
+## quietfail
 
-A Rust program that reads the session logs AI coding agents leave behind. It replays a session as a timeline, groups failures by tool and cause, finds repeated work, and flags claims the log doesn't support, such as "tests pass" when no test ran.
+AI coding agents run commands that fail, get told they worked, and carry on. quietfail reads their logs and finds those failures. It can also replay a session, spot repeated steps, and flag claims the log doesn't support, such as "tests pass" when no test ran.
 
-`Rust` `CLI`
+<a href="https://github.com/abdullahautomates/quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/quietfail-results-dark.svg"><img src="assets/quietfail-results.svg" width="100%" alt="7,701 commands reported as fine, 302 flagged, 298 judged real errors, 23 clearly mattered. 20 of those 23 came from one zsh habit."></picture></a>
+
+Of the 23 failures that clearly mattered, 20 had one cause: a `*` that matched no file made zsh cancel the whole search, so the agent decided there was nothing to find. One pair of quotes often fixes it.
+
+`Rust` `rayon` `clap` `regex` `5x faster than Python` `21 tests`
+
+**[Code, results and how it was checked →](https://github.com/abdullahautomates/quietfail)**
 
 <br><br><br>
 
