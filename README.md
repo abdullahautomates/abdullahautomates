@@ -14,7 +14,7 @@ I've designed and built 20+ AI systems for sales, HR, content and operations tea
 
 Click a tile to jump to the details.
 
-<p><a href="#n3os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-n3os-dark.svg"><img src="assets/tile-n3os.svg" width="50%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data"></picture></a><a href="#two-tower-recommender"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-recommender-dark.svg"><img src="assets/tile-recommender.svg" width="50%" alt="Two-tower recommender: 28% better than recommending what's popular"></picture></a><a href="#parklens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-parklens-dark.svg"><img src="assets/tile-parklens.svg" width="50%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot"></picture></a><a href="#quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-quietfail-dark.svg"><img src="assets/tile-quietfail.svg" width="50%" alt="quietfail: 298 hidden errors found in my own AI agent logs"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-video-dark.svg"><img src="assets/tile-video.svg" width="50%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-hr-dark.svg"><img src="assets/tile-hr.svg" width="50%" alt="HR agent on WhatsApp: 85% less time on HR questions"></picture></a></p>
+<p><a href="#n3os"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-n3os-dark.svg"><img src="assets/tile-n3os.svg" width="50%" alt="N3OS: a company brain. 87% on a 100-question exam, demo data"></picture></a><a href="#two-tower-recommender"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-recommender-dark.svg"><img src="assets/tile-recommender.svg" width="50%" alt="Two-tower recommender: 28% better than recommending what's popular"></picture></a><a href="#parklens"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-parklens-dark.svg"><img src="assets/tile-parklens.svg" width="50%" alt="ParkLens: a camera counts open spaces, then your class and permit pick one lot"></picture></a><a href="#quietfail"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-quietfail-dark.svg"><img src="assets/tile-quietfail.svg" width="50%" alt="quietfail: 298 hidden errors found in my own AI agent logs"></picture></a><a href="#approval-office"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-office-dark.svg"><img src="assets/tile-office.svg" width="100%" alt="Approval Office: a 3D office simulated in Python. Average wait falls from 3.2 to 0.05 days with earned trust and a backup"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-video-dark.svg"><img src="assets/tile-video.svg" width="50%" alt="Cloned-voice video pipeline: a personal 30-minute video in 15 minutes"></picture></a><a href="#systems-ive-built-for-companies"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-hr-dark.svg"><img src="assets/tile-hr.svg" width="50%" alt="HR agent on WhatsApp: 85% less time on HR questions"></picture></a></p>
 
 <br><br><br>
 
@@ -83,6 +83,20 @@ Of the 23 failures that clearly mattered, 20 had one cause: a `*` that matched n
 `Rust` `rayon` `clap` `regex` `5x faster than Python` `21 tests`
 
 **[Code, results and how it was checked →](https://github.com/abdullahautomates/quietfail)**
+
+<br><br><br>
+
+## Approval Office
+
+One manager can review 10 requests a day, the team sends 9, and the pile still grows. I simulated an office of 24 people to find out why and tried different approval rules on it. A full working year plays back in 3D.
+
+<a href="https://github.com/abdullahautomates/approval-office"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/office-results-dark.svg"><img src="assets/office-results.svg" width="100%" alt="Average wait and mistakes missed per year for five approval rules. Earned trust plus a backup: 0.05 days and 0.5 mistakes"></picture></a>
+
+Each type of request, such as meals or software, starts with the manager and gets an instant yes once its record is clean. It loses it again if the record gets worse.
+
+`Python` `Mesa` `Three.js` `36 tests`
+
+**[Code, results and where it breaks →](https://github.com/abdullahautomates/approval-office)**
 
 <br><br><br>
 
