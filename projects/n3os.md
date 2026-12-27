@@ -4,7 +4,7 @@ A company brain that brings knowledge, action and evaluation into one system. It
 
 I designed it and led development. It was built in July 2026 as a proof of concept on a fictional company's data, and tested with World Wide Waves, a go-to-market agency. The source is private, so this page covers how it works.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-architecture-dark.svg"><img src="../assets/n3os-architecture.svg" width="100%" alt="N3OS architecture"></picture>
+<img src="../assets/n3os-architecture.svg" width="100%" alt="N3OS architecture">
 
 **Contents:** [Results](#results) · [Ingestion](#1-ingestion) · [Knowledge](#2-knowledge) · [Email threads](#email-threads-drawn) · [Who sees what](#who-sees-what) · [Action](#3-action) · [Evaluation](#4-evaluation) · [Engineering decisions](#engineering-decisions) · [Security](#security) · [Stack](#stack) · [Scope](#scope)
 
@@ -93,7 +93,7 @@ flowchart TD
 
 Long email threads are hard to follow: the replies stack up, people answer different messages, and the decision is buried in the middle. In N3OS you type what you remember about the conversation. It finds the thread by person or by meaning, then draws it.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-thread-dark.svg"><img src="../assets/n3os-thread.svg" width="100%" alt="One email thread as a flat inbox and as a reply tree"></picture>
+<img src="../assets/n3os-thread.svg" width="100%" alt="One email thread as a flat inbox and as a reply tree">
 
 Each person keeps one colour, branches show where the conversation split, and a sentence above the tree says what was decided. A toggle switches back to the plain Gmail layout for comparison. The replies come from saved parent links between messages, so no model guesses who answered whom.
 
@@ -101,7 +101,7 @@ Each person keeps one colour, branches show where the conversation split, and a 
 
 N3OS is a full web app with a dashboard, a conversation browser, a library of procedures, a team page and an approval inbox. Everyone signs in as themselves, and their level decides what they can see and do.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/n3os-access-dark.svg"><img src="../assets/n3os-access.svg" width="100%" alt="What each access level can see and do"></picture>
+<img src="../assets/n3os-access.svg" width="100%" alt="What each access level can see and do">
 
 The dashboard opens on a brief of what happened since you last logged in and what needs your action. The CEO, for example, sees what changed while they were away and which decisions are waiting for them, then can open any item to go deeper. A manager also sees every team, the client accounts it owns, which phase each conversation is in, and any escalations. Those numbers are worked out without a model, so they're instant and the same on every load.
 
